@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: white;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* 🌸 Petal container */
+.petal-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -20px;
+  width: 8px;
+  height: 12px;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(180deg);
+  }
+}
+
+/* Center card */
+.content {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: pink;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* ✅ YES & NO container */
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;   /* 👈 SPACE BETWEEN YES & NO */
+}
+
+/* Buttons */
+.yes,
+.no {
+  padding: 15px 35px;
+  background-color: aliceblue;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* NO starts normally */
+.no {
+  position: relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="petal-container" id="petals"></div>
+
+<div class="content">
+  <div class="card">
+    <h1>Welcome my heart ❤️</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <div class="yes" id="yesBtn">Yes ❤️</div>
+      <div class="no" id="nobtn">No 😭</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 🌸 Falling petals */
+const container = document.getElementById("petals");
+const colors = ["#f7a1c4", "#fbc2d9", "#ffffff"];
+
+function createPetal() {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+
+  petal.style.backgroundColor =
+    colors[Math.floor(Math.random() * colors.length)];
+
+  petal.style.left = Math.random() * window.innerWidth + "px";
+
+  const size = 6 + Math.random() * 6;
+  petal.style.width = size + "px";
+  petal.style.height = size * 1.4 + "px";
+
+  const duration = 6 + Math.random() * 6;
+  petal.style.animationDuration = duration + "s";
+
+  container.appendChild(petal);
+  setTimeout(() => petal.remove(), duration * 1000);
+}
+
+setInterval(createPetal, 150);
+
+  const yesBtn = document.querySelector(".yes");
+
+  yesBtn.addEventListener("click", () => {
+    window.location.href = "meow.html";
+    
+  });
+
+/* 🏃 NO runs away across the whole screen */
+const nobtn = document.getElementById("nobtn");
+
+nobtn.addEventListener("mouseenter", () => {
+  nobtn.style.position = "fixed";   // remove from layout AFTER hover
+
+  const rect = nobtn.getBoundingClientRect();
+  const x = Math.random() * (window.innerWidth - rect.width);
+  const y = Math.random() * (window.innerHeight - rect.height);
+
+  nobtn.style.left = `${x}px`;
+  nobtn.style.top = `${y}px`;
+});
+</script>
+
+</body>
+</html>

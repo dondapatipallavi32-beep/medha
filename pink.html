@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pink Glow Center Card</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffd6e8, #ffeef6);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* glowing background overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,182,213,0.4), transparent 70%);
+  animation: glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* falling particles container */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* single particle */
+.particle {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 182, 213, 0.9);
+  border-radius: 50%;
+  animation: fall linear forwards;
+  box-shadow: 0 0 8px rgba(255,182,213,0.8);
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* center content */
+.center-wrapper {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* center card */
+.center-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow:
+    0 0 30px rgba(255,182,213,0.6),
+    0 20px 40px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* photo */
+.center-card img {
+  width: 220px;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(255,182,213,0.9);
+}
+
+.center-card h2 {
+  margin-top: 15px;
+  color: #ff5fa2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="center-wrapper">
+  <div class="center-card">
+    <img src="WhatsApp Image 2026-02-06 at 10.50.33 PM.jpeg" alt="Cute Photo">
+    <h2>✨ You ✨</h2>
+    <p>hey thanks for being i my life I Love U❤️ ,forever and ever be my valentine </p>
+    <p>Happy rose day❤️</p>
+  </div>
+</div>
+
+<script>
+const container = document.getElementById("particles");
+
+function createParticle() {
+  const p = document.createElement("div");
+  p.className = "particle";
+
+  p.style.left = Math.random() * window.innerWidth + "px";
+  p.style.opacity = Math.random();
+  p.style.width = p.style.height = 4 + Math.random() * 6 + "px";
+
+  const duration = 5 + Math.random() * 5;
+  p.style.animationDuration = duration + "s";
+
+  container.appendChild(p);
+  setTimeout(() => p.remove(), duration * 1000);
+}
+
+setInterval(createParticle, 120);
+</script>
+
+</body>
+</html>
